@@ -13,6 +13,7 @@
         <meta name="twitter:card" content="summary_large_image">
         
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
         <link rel="stylesheet" href="style.css">
     </head>
     
@@ -25,10 +26,13 @@
                 </button>
                 <div class="collapse navbar-collapse" id="menu">
                     <ul class="navbar-nav ms-auto">
-                        <li class="nav-item"><a class="nav-link" href="#about">どんな場所？</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#map">場所と地図</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#video">動画</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#contact">お問い合わせ</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#about"><i class="bi bi-info-circle-fill me-1"></i>どんな場所？</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#map"><i class="bi bi-geo-alt-fill me-1"></i>場所と地図</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#video"><i class="bi bi-play-btn-fill me-1"></i>動画</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contact"><i class="bi bi-envelope-fill me-1"></i>お問い合わせ</a></li>
+                        <li class="nav-item ms-md-2">
+                            <button id="themeToggle" class="btn btn-outline-light btn-sm mt-1" type="button">ダークモード</button>
+                        </li>
                     </ul>
                 </div>
             </div>
@@ -38,7 +42,7 @@
             <div class="container py-5">
                 <h1 class="display-5 fw-bold">おきなわワールド</h1>
                 <p class="lead mb-4">沖縄の自然・歴史・文化のテーマパーク（南城市）</p>
-                <a class="btn btn-light btn-lg" href="#map">場所を見る</a>
+                <a class="btn btn-light btn-lg" href="#map"><i class="bi bi-map-fill me-2"></i>場所を見る</a>
             </div>
         </header>
         
@@ -46,6 +50,29 @@
             <section id="about" class="mb-5">
                 <h2 class="h3 border-start border-4 border-okinawa ps-2 mb-3">どんな場所？</h2>
                 <p>おきなわワールドは、沖縄の自然・歴史・文化が一度に楽しめるテーマパークです。国内最大級の鍾乳洞「玉泉洞（ぎょくせんどう）」の神秘的な景色や、迫力満点のスーパーエイサーショー、琉球ガラスなどの伝統工芸体験も魅力で、ぜひ一度行ってみたいスポットです！</p>
+                
+                <div id="spotCarousel" class="carousel slide my-4 rounded overflow-hidden shadow-sm" data-bs-ride="carousel">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <img src="images/slide1.jpg" class="d-block w-100" alt="玉泉洞">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="images/slide2.jpg" class="d-block w-100" alt="スーパーエイサー">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="images/slide3.jpg" class="d-block w-100" alt="琉球ガラス体験">
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#spotCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">前へ</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#spotCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">次へ</span>
+                    </button>
+                </div>
+
                 <div class="row g-4 mt-1">
                     <div class="col-md-4">
                         <div class="card h-100 shadow-sm">
@@ -140,8 +167,28 @@
                     </div>
                     
                     <div class="d-flex flex-wrap gap-2">
-                        <button type="submit" class="btn btn-okinawa px-4">送信する</button>
-                        <a class="btn btn-outline-secondary" href="mailto:info@example.com">メールで問い合わせる</a>
+                        <button type="button" class="btn btn-okinawa px-4" data-bs-toggle="modal" data-bs-target="#confirmModal">
+                            <i class="bi bi-send-fill me-1"></i>送信する
+                        </button>
+                        <a class="btn btn-outline-secondary" href="mailto:info@example.com">
+                            <i class="bi bi-envelope me-1"></i>メールで問い合わせる
+                        </a>
+                    </div>
+                    
+                    <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h3 class="modal-title fs-5" id="confirmModalLabel">送信の確認</h3>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="閉じる"></button>
+                                </div>
+                                <div class="modal-body">入力した内容で送信してよろしいですか？</div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">もどる</button>
+                                    <button type="submit" class="btn btn-okinawa">はい、送信する</button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </form>
             </section>
@@ -152,5 +199,14 @@
         </footer>
         
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+        <script>
+        const btn = document.getElementById('themeToggle');
+        btn.addEventListener('click', () => {
+            const html = document.documentElement;
+            const isDark = html.getAttribute('data-bs-theme') === 'dark';
+            html.setAttribute('data-bs-theme', isDark ? 'light' : 'dark');
+            btn.textContent = isDark ? 'ダークモード' : 'ライトモード';
+        });
+        </script>
     </body>
 </html>
